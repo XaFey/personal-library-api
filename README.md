@@ -18,8 +18,8 @@ with a Typer client for command-line interaction.
 - DELETE `/books/{id}`: Delete a book
 
 ## Typer Commands
-- `python client.py create-book --title "Book Title" --author "Author Name" --year 2020`
+- `python client.py create-book  "Book Title"  "Author Name"  2020`
 - `python client.py get-books`
-- `python client.py get-book --book-id 1`
-- `python client.py update-book --book-id 1 --title "New Title" --author "New Author" --year 2021`
-- `python client.py delete-book --book-id 1`
+- `python client.py get-book  1`
+- `python client.py update-book - 1  "New Title"  "New Author" 2021`
+- `python client.py delete-book  1`

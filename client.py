@@ -12,9 +12,10 @@ def create_book(title: str, author: str, year: int):
     typer.echo(json.dumps(response.json(), indent=2))
 
 @app.command()
-def get_books():
+def get_books(skip: int = 0, limit: int =5):
     """Retrieve all books in the library."""
-    response = requests.get(f"{API_URL}/books/")
+    #Added limit and skip
+    response = requests.get(f"{API_URL}/books/", params={"skip" : skip, "limit" : limit})
     typer.echo(json.dumps(response.json(), indent=2))
 
 @app.command()
@@ -34,6 +35,25 @@ def delete_book(book_id: int):
     """Delete a book by ID."""
     response = requests.delete(f"{API_URL}/books/{book_id}")
     typer.echo(json.dumps(response.json(), indent=2))
+
+@app.command()
+def get_author_books(author: str):
+    """Get books by author."""
+    response = requests.get(f"{API_URL}/books/author/{author}")
+    typer.echo(json.dumps(response.json(), indent=2))
+
+@app.command()
+def get_books_year_range(start_year: int, end_year: int):
+    """Get books between a range of years"""
+    response = requests.get(f"{API_URL}/books/year/{start_year}/{end_year}")
+    typer.echo(json.dumps(response.json(), indent=2))
+
+@app.command()
+def upload_book_cover(book_id: int):
+    """Upload book cover."""
+    response = requests.post(f"{API_URL}/books/{book_id}/cover")
+    typer.echo(json.dumps(response.json(), indent=2))
+
 
 if __name__ == "__main__":
     app()
